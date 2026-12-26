@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>页面未找到</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;background:#e3f3ff;color:#142f56;font:1rem/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+    main{padding:1.5rem}
+    strong{font-size:clamp(4rem,14vw,7rem);line-height:1.2;color:#1962bb}
+    h1{margin:.65rem 0 .25rem;font-size:1.6rem}p{margin:0 0 1.6rem}
+    a{display:inline-block;color:white;text-decoration:none;padding:.7rem 1.6rem;border-radius:2rem;background:#1459aa;font-weight:600}
+    a:hover{background:#0e417f}
+    @media (prefers-color-scheme:dark){body{background:#081930;color:#eaf5ff}strong{color:#8bc4ff}}
+  </style>
+</head>
+<body>
+  <main>
+    <strong>404</strong>
+    <h1>没有找到这个页面</h1>
+    <p>文章可能已移动，试试回首页搜索标题。</p>
+    <a id="home" href="/">回到文章导航</a>
+  </main>
+  <script>if (location.protocol === 'file:') document.getElementById('home').href = './index.html';</script>
+</body>
+</html>

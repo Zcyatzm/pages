@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按发布时间浏览最新文章，搜索标题和分类，收藏喜欢的内容。">
+  <meta name="theme-color" content="#ffffff" id="theme-color">
+  <title>阅屿 · 文章导航</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <script>
+    try {
+      if (localStorage.getItem('yueyu.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script defer src="./articles.js"></script>
+  <script defer src="./assets/app.js"></script>
+</head>
+<body>
+  <!-- 所有图标都在本地，不需要网络字体或图标服务。 -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.35a9.4 9.4 0 0 1-10.3-10.3 9.1 9.1 0 1 0 10.3 10.3Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.8v2.1m0 16.2v2.1M1.8 12h2.1m16.2 0h2.1M4.8 4.8l1.5 1.5m11.4 11.4 1.5 1.5m0-14.4-1.5 1.5M6.3 17.7l-1.5 1.5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16.2 16.2 5 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5.3 20.2V5.1A2.1 2.1 0 0 1 7.4 3h9.2a2.1 2.1 0 0 1 2.1 2.1v15.1c0 .5-.5.8-.9.5L12 16.9l-5.8 3.8c-.4.3-.9 0-.9-.5Z"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8.5 5.5H21M8.5 12H21M8.5 18.5H21M3.2 5.5H4M3.2 12H4m-.8 6.5H4"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M9 15l6-6M7.5 10.5l-2.6 2.6a4.3 4.3 0 0 0 6 6l2.6-2.6m-3-9 2.6-2.6a4.3 4.3 0 0 1 6 6l-2.6 2.6"/></symbol>
+  </svg>
+  <a href="#main" class="skip">跳到文章列表</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#home">
+        <img src="./assets/mark.svg" width="42" height="42" alt="">
+        <span data-sitename>阅屿</span>
+      </a>
+      <nav aria-label="主要导航">
+        <a href="#home" data-view="home" aria-current="page">首页</a>
+        <a href="#archive" data-view="archive">归档</a>
+        <a href="#saved" data-view="saved"><svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg>收藏</a>
+      </nav>
+      <button class="icon-button theme" id="theme" aria-label="切换至夜间模式" title="切换至夜间模式" type="button">
+        <svg class="icon day-only" aria-hidden="true"><use href="#moon"/></svg>
+        <svg class="icon night-only" aria-hidden="true"><use href="#sun"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="directory">
+      <section class="banner" aria-labelledby="page-title">
+        <div class="landscape" aria-hidden="true"></div>
+        <div class="intro">
+          <h1 id="page-title">文章导航<svg class="sunburst" viewBox="0 0 38 38" aria-hidden="true"><path d="M6 18 9 3m8 20 13-13m-9 23 13-2"/></svg></h1>
+          <form role="search" id="search-form" class="search">
+            <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+            <input id="query" type="search" aria-label="搜索文章" placeholder="搜索标题、分类或关键词" autocomplete="off" enterkeyhint="search" maxlength="120">
+            <kbd aria-hidden="true" id="shortcut">/</kbd>
+            <button type="button" class="icon-button" id="clear" title="清空搜索" aria-label="清空搜索" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+            </button>
+          </form>
+        </div>
+      </section>
+      <section class="catalog" aria-labelledby="section-title" id="main" tabindex="-1">
+        <div class="toolbar">
+          <h2 id="section-title">最新文章</h2>
+          <div id="categories" class="categories" role="group" aria-label="文章分类"></div>
+          <div class="views" id="views" role="group" aria-label="显示方式">
+            <button type="button" data-layout="grid" aria-label="卡片视图" title="卡片视图" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg></button>
+            <button type="button" data-layout="list" aria-label="列表视图" title="列表视图" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#list"/></svg></button>
+          </div>
+        </div>
+        <p id="notice" role="status" hidden></p>
+        <p id="count" class="sr-only" aria-live="polite"></p>
+        <div id="results"></div>
+        <div class="blank" id="empty" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+          <h3 id="empty-title"></h3>
+          <p id="empty-description"></p>
+          <button type="button" id="reset" class="pill">查看全部文章</button>
+        </div>
+        <button type="button" id="more" class="pill" hidden>加载更多</button>
+        <noscript><p>请在浏览器中启用 JavaScript，以便加载、搜索和收藏文章。</p></noscript>
+      </section>
+    </div>
+    <article id="reader" class="reader" hidden>
+      <a class="back" href="#home" id="back">返回文章列表</a>
+      <div class="reader-meta" id="reader-meta"></div>
+      <h1 id="reader-title" tabindex="-1"></h1>
+      <div id="reader-cover"></div>
+      <div id="reader-body"></div>
+    </article>
+  </main>
+  <footer class="wrap footer">
+    <span>© <span id="year"></span> <span data-sitename>阅屿</span></span>
+    <a href="#home">返回首页</a>
+  </footer>
+  <div role="status" id="toast" hidden></div>
+</body>
+</html>
